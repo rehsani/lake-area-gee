@@ -3,6 +3,9 @@
 Surface-area time series of a water body from satellite imagery (MNDWI + threshold on Google
 Earth Engine). Runs on **any** lake or reservoir by swapping `--aoi`.
 
+**The story behind it:** [An open-source tool for watching lakes from space](https://rehsani.github.io/blog-urmia.html)
+— what this pipeline reveals about Lake Urmia's 42-year decline, and how the uncertainty is handled.
+
 ## What / why / how
 
 - **What:** open-water surface area over time (km²), with a threshold-uncertainty envelope.
