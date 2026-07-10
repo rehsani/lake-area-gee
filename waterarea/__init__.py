@@ -1,1 +1,1 @@
-"""waterarea — pure, GEE-independent water-index/area math (objective-gated units)."""
+"""waterarea — pure, GEE-independent, unit-tested water-index/area math."""

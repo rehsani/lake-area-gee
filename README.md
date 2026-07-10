@@ -16,16 +16,18 @@ See `NOTE.md` for method, thresholds, and uncertainty sources.
 ## Layout
 
 ```
-lake_area.py        # parameterized GEE orchestration script (entry point)
-waterarea/          # pure, GEE-independent, unit-tested math (the "gated" library)
-  indices.py        #   mndwi
-  threshold.py      #   apply_threshold, otsu_threshold
-  area.py           #   pixels_to_area_km2
-  quality.py        #   clear_fraction, passes_clear
-  sensors.py        #   per-sensor band + pixel-size table
-tests/              # 78 pinned-value tests (mutation-verified)
-outputs/            # CSVs, plots, QA thumbnails
-NOTE.md             # method + uncertainty note
+lake_area.py             # parameterized GEE orchestration script (entry point)
+plot_seasonal_compare.py # S2-vs-Landsat seasonal comparison figure
+waterarea/               # pure, GEE-independent, unit-tested math library
+  indices.py             #   mndwi
+  threshold.py           #   apply_threshold, otsu_threshold
+  area.py                #   pixels_to_area_km2
+  quality.py             #   clear_fraction, passes_clear
+  sensors.py             #   per-sensor band + pixel-size table
+tests/                   # 78 pinned-value unit tests
+outputs/                 # CSVs, plots, QA thumbnails
+NOTE.md                  # method + uncertainty note
+LICENSE                  # MIT
 ```
 
 ## Setup
@@ -61,10 +63,17 @@ uv run python lake_area.py --ee-project <PROJECT> \
 uv run python lake_area.py --ee-project <PROJECT> \
   --sensor s2 --start 2020-07-01 --end 2020-08-01 --limit 1 --jrc-validate
 
-# Multi-decade Landsat annual-July record, 1984–2026 (30 m; the long drying story)
+# Multi-decade Landsat annual-July record, 1984–2025 (30 m; the long drying story).
+# --end excludes the current incomplete July (partial-period rule; see NOTE.md).
 uv run python lake_area.py --ee-project <PROJECT> \
-  --sensor landsat --start 1984-07-01 --end 2026-08-01 --composite monthly --sample 12 \
-  --min-images-flag 4 --out outputs/urmia_july_landsat_1984_2026.csv
+  --sensor landsat --start 1984-07-01 --end 2026-07-01 --composite monthly --sample 12 \
+  --min-images-flag 4 --out outputs/urmia_july_landsat_1984_2025.csv
+
+# Seasonal (calendar-quarter) series, then the S2-vs-Landsat comparison figure
+uv run python lake_area.py --ee-project <PROJECT> \
+  --sensor landsat --start 1984-01-01 --end 2026-07-01 --composite seasonal \
+  --out outputs/urmia_seasonal_landsat_1984_2026.csv
+uv run python plot_seasonal_compare.py   # writes outputs/seasonal_s2_vs_landsat.png
 
 # S2 vs Landsat cross-check over their overlap (report the splice offset)
 uv run python lake_area.py --ee-project <PROJECT> \
@@ -97,7 +106,7 @@ uv run python lake_area.py --ee-project <PROJECT> \
 
 ```bash
 uv run python -m pytest -q tests/        # 78 pinned-value tests
-uv run ruff check lake_area.py waterarea/ tests/
+uv run ruff check lake_area.py plot_seasonal_compare.py waterarea/ tests/
 ```
 
 ## Caveats

@@ -2,9 +2,9 @@
 
 One reusable, parameterized script. Point it at any water body by swapping ``--aoi``;
 Lake Urmia is only the default. Heavy pixel math runs server-side on Google Earth
-Engine; this script issues queries, pulls back numbers, and reuses the gated,
-unit-tested ``waterarea`` library (``otsu_threshold``, ``pixels_to_area_km2``) on those
-numbers so the area/threshold arithmetic is the same code the tests pin.
+Engine; this script issues queries, pulls back numbers, and reuses the unit-tested
+``waterarea`` library (``otsu_threshold``, ``pixels_to_area_km2``) on those numbers so
+the area/threshold arithmetic is the same code the tests pin.
 
 Method (see NOTE.md for the full write-up and uncertainty sources):
   1. Build a per-sensor collection (Sentinel-2 SR Harmonized and/or Landsat C2 L2),
@@ -330,7 +330,7 @@ def otsu_threshold_server(
     """Pull a fixed-bucket MNDWI histogram and select an Otsu threshold with the lib.
 
     The histogram is pulled with a fixed range/step so the returned counts map to
-    deterministic bin centers; the gated :func:`waterarea.threshold.otsu_threshold`
+    deterministic bin centers; the unit-tested :func:`waterarea.threshold.otsu_threshold`
     then picks the split. Reuses tested code rather than re-implementing Otsu on GEE.
 
     Args:
@@ -638,7 +638,7 @@ def cross_check(
     scale: int,
     sensor: str,
 ) -> None:
-    """Verify BOTH the server-side band math and QA logic against the gated lib.
+    """Verify BOTH the server-side band math and QA logic against the tested waterarea lib.
 
     Two independent implementations of the same spec are compared on one small patch:
       1. MNDWI: the server ``normalizedDifference`` vs the numpy ``waterarea.indices.mndwi``
@@ -646,8 +646,8 @@ def cross_check(
       2. Clear fraction: the server QA re-encoding (SCL classes / QA_PIXEL bit tests in
          ``_prep_*``, reduced to a clear-band mean) vs ``waterarea.quality.clear_fraction``
          run on the pulled raw QA array.
-    This is the only check on the otherwise-unverified server re-encoding of the tested
-    lib (reviewer requirement B#3 + follow-up on the QA path).
+    This is the only check on the otherwise-unverified server-side re-encoding of the
+    unit-tested library math.
 
     Args:
         collection: The band-normalized, masked collection.

@@ -16,11 +16,8 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-# The gated modules live in waterarea/ and are imported by bare name
-# (`from sensors import ...`) so the codegen mutation harness — which co-locates
-# a single module + its test in a flat temp dir — can import them the same way.
-# Putting waterarea/ on the path makes those bare imports resolve in the real
-# suite too. See CODEGEN_LOG.md (import-locator note).
+# The library modules live in waterarea/ and the tests import them by bare name
+# (`from sensors import ...`); putting waterarea/ on the path makes those imports resolve.
 pythonpath = ["waterarea"]
 
 [tool.ruff]
