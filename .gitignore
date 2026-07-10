@@ -1,0 +1,13 @@
+# environments & caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# secrets / local config
+.env
+
+# internal dev artifacts (kept local, not published)
+CODEGEN_LOG.md
+SPECS.md
