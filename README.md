@@ -1,7 +1,7 @@
 # lake-area-gee
 
 Surface-area time series of a water body from satellite imagery (MNDWI + threshold on Google
-Earth Engine). Built for Lake Urmia; runs on **any** lake or reservoir by swapping `--aoi`.
+Earth Engine). Runs on **any** lake or reservoir by swapping `--aoi`.
 
 ## What / why / how
 
